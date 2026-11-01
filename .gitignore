@@ -2,3 +2,5 @@ __pycache__/
 vendor/
 # Machine-specific notes (tailnet address, local paths)
 LOCAL.md
+# Planning docs stay local, the repository is public
+docs/

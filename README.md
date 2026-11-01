@@ -44,6 +44,10 @@ foobar2000 ──output──▶ VB-Audio Hi-Fi Cable ──dshow──▶ ffmpe
 - Python 3.8 or later (standard library only)
 - [Tailscale](https://tailscale.com/) on the PC and on every device, with MagicDNS and HTTPS certificates enabled in the admin console
 
+## Download
+
+Get the latest version from [Releases](https://github.com/chrisye96/remote-music/releases/latest): under Assets, download **Source code (zip)** and unzip it anywhere, for example `C:\remote-music`. No git needed. Or clone the repository with git.
+
 ## Setup
 
 Install foobar2000 and the [VB-Audio Hi-Fi Cable](https://vb-audio.com/Cable/) first, and the beefweb component in foobar2000 (open the `.fb2k-component` file, confirm, restart foobar2000). Then, with foobar2000 open, run in this folder:
@@ -137,10 +141,6 @@ Start with the sound pill at the bottom left of Now Playing: opened, it lists wh
 - Shuffle and repeat cannot both be on: foobar2000 has a single playback order, so turning one on turns the other off.
 - No login. Access is limited by your tailnet; do not expose it with `tailscale funnel` or port forwarding.
 - Windows only (DirectShow capture, VB-Audio cable).
-
-## Roadmap
-
-- A release zip, so nobody needs git to download it. See [docs/setup-plan.md](docs/setup-plan.md).
 
 ## License
 

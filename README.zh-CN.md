@@ -44,6 +44,10 @@ foobar2000 ──输出──▶ VB-Audio Hi-Fi Cable ──dshow──▶ ffmpe
 - Python 3.8 或更新版本（只用标准库）
 - 电脑和每台设备都装有 [Tailscale](https://tailscale.com/)，并在管理后台启用 MagicDNS 和 HTTPS Certificates
 
+## 下载
+
+在 [Releases](https://github.com/chrisye96/remote-music/releases/latest) 下载最新版本：在 Assets 里下载 **Source code (zip)**，解压到任意位置，例如 `C:\remote-music`。不需要 git。也可以用 git 克隆仓库。
+
 ## 一次性设置
 
 先安装 foobar2000 和 [VB-Audio Hi-Fi Cable](https://vb-audio.com/Cable/)，并在 foobar2000 里装好 beefweb 组件（打开 `.fb2k-component` 文件，确认安装，重启 foobar2000）。然后在 foobar2000 开着的情况下，在本文件夹里运行：
@@ -137,10 +141,6 @@ ffmpeg -hide_banner -list_devices true -f dshow -i dummy
 - 随机播放和循环不能同时打开：foobar2000 只有一个播放顺序，打开其中一个会关掉另一个
 - 没有登录验证，访问范围只靠你的 tailnet 限制。不要用 `tailscale funnel` 或端口映射把它暴露到公网
 - 只支持 Windows（DirectShow 采集、VB-Audio 虚拟声卡）
-
-## 路线图
-
-- Release 压缩包，不用 git 也能下载。方案见 [docs/setup-plan.md](docs/setup-plan.md)
 
 ## 许可证
 

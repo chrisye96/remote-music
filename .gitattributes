@@ -1,2 +1,8 @@
 * text=auto eol=lf
 *.png binary
+
+# Left out of release zips (GitHub builds them with git archive): development only
+.claude export-ignore
+tools export-ignore
+.gitattributes export-ignore
+.gitignore export-ignore
