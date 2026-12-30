@@ -18,7 +18,7 @@ add_compile_options(/utf-8 /MP)
 include_directories("${SDK}" "${SDK}/foobar2000")
 
 file(GLOB SDK_SOURCES "${SDK}/pfc/*.cpp" "${SDK}/foobar2000/SDK/*.cpp")
-list(FILTER SDK_SOURCES EXCLUDE REGEX "(nix|obj-c|apple)")
+list(FILTER SDK_SOURCES EXCLUDE REGEX "(nix|obj-c|apple|pfc-fb2k-hooks)") # not in the SDK projects for Windows
 add_library(fb2k_sdk STATIC ${SDK_SOURCES})
 target_compile_options(fb2k_sdk PRIVATE /W0)
 
