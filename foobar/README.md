@@ -12,7 +12,7 @@ Using a command again removes the favourite.
 
 In two ordinary playlists, "♥ Songs" and "♥ Albums" ("♥ 歌曲" and "♥ 专辑" in a Chinese foobar2000; both names are always recognised). Nothing is written to your music files, and tracks without tags, web tracks, cue sheets and ISO tracks all work. Deleting a track from the playlist by hand removes the favourite; renaming the playlist to something else makes the component start a new one.
 
-An album is a folder plus album tag. Favouriting one adds all its tracks, taken from the playlist that holds most of them.
+An album is a folder plus album tag. Favouriting one adds all its tracks, taken from the playlist that holds most of them. Without an album tag the folder counts as the album, up to 200 tracks; a bigger one is taken for a folder of unrelated tracks and left alone.
 
 ## Build
 

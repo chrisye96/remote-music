@@ -64,6 +64,9 @@ constexpr Text descriptions[kind_count] = {
     {"Adds the song to your favourites, or removes it if it is one.", "加入收藏；已经收藏的会取消收藏。"},
     {"Adds the whole album to your favourites, or removes it if it is one.", "收藏整张专辑；已经收藏的会取消收藏。"},
 };
+constexpr Text not_an_album_message
+    = {"These tracks have no album tag and their folder holds too many tracks to be one album, so nothing was added.",
+        "这些歌没有专辑标签，所在文件夹里的歌又太多，不像是一张专辑，所以没有收藏。"};
 constexpr Text locked_message = {"The playlist \"%s\" is locked, so it was not changed.", "播放列表“%s”已锁定，没有改动。"};
 
 // ---------- The two playlists ----------
@@ -94,6 +97,9 @@ public:
         if (kind == Kind::album)
             titleformat_compiler::get()->compile_safe(m_album, "$directory_path(%path%)$char(10)%album%");
     }
+
+    // The album tag comes after the line break
+    static bool is_untagged_album(const std::string& id) { return id.ends_with("\n") || id.ends_with("\n?"); }
 
     std::string operator()(const metadb_handle_ptr& track) const
     {
@@ -138,6 +144,10 @@ std::string raw_folder(const metadb_handle_ptr& track)
     return path.substr(0, path.find_last_of("/\\") + 1);
 }
 
+// Without an album tag the folder is the album, but a folder may also hold thousands of unrelated
+// tracks. server.py and app.js have the same number.
+constexpr size_t max_untagged_album = 200;
+
 // Every track of the wanted albums, in album order. Each album is taken from the playlist that
 // holds most of it: the one being played may only have a single song of it.
 metadb_handle_list whole_albums(const Identity& identity, const Identities& wanted, metadb_handle_list_cref seeds)
@@ -169,7 +179,8 @@ metadb_handle_list whole_albums(const Identity& identity, const Identities& want
 
     metadb_handle_list result;
     for (const auto& [id, album] : best)
-        result.add_items(album);
+        if (!Identity::is_untagged_album(id) || album.get_count() <= max_untagged_album)
+            result.add_items(album);
     return result;
 }
 
@@ -198,6 +209,10 @@ void toggle(Kind kind, metadb_handle_list_cref tracks)
         for (const auto& track : kind == Kind::album ? whole_albums(identity, wanted, tracks) : metadb_handle_list(tracks))
             if (!existing.contains(identity(track)) && added_songs.insert(song(track)).second)
                 add.add_item(track);
+        if (add.get_count() == 0) {
+            popup_message::g_show(not_an_album_message.get(), "Remote Music");
+            return;
+        }
         if (playlist == SIZE_MAX)
             playlist = api->create_playlist(playlist_names[index_of(kind)].get(), SIZE_MAX, SIZE_MAX);
         else
