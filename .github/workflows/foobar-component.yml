@@ -1,0 +1,55 @@
+name: foobar2000 component
+
+on:
+  push:
+    paths:
+      - foobar/**
+      - .github/workflows/foobar-component.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: foobar2000 SDK 2025-03-07
+        uses: actions/checkout@v7
+        with:
+          repository: reupen/foobar2000-sdk-unmodified
+          ref: 5fb30e4cf97d03edafc214febfb5e30597015b38
+          path: foobar/sdk
+      - name: Columns UI SDK 8.1.0
+        uses: actions/checkout@v7
+        with:
+          repository: reupen/columns_ui-sdk
+          ref: cb49c4f02af0bc32b911fd368b3544d67f94a7be
+          path: foobar/sdk/columns_ui-sdk
+      - name: Build for 32-bit and 64-bit foobar2000
+        shell: pwsh
+        working-directory: foobar
+        run: |
+          foreach ($arch in 'Win32', 'x64') {
+            cmake -S . -B "build/$arch" -A $arch
+            if ($LASTEXITCODE) { exit 1 }
+            cmake --build "build/$arch" --config Release
+            if ($LASTEXITCODE) { exit 1 }
+          }
+      - name: Pack
+        shell: pwsh
+        working-directory: foobar/build
+        run: |
+          # 64-bit files go into the x64 folder of the same package
+          New-Item -ItemType Directory package/x64 | Out-Null
+          Copy-Item Win32/Release/foo_remote_music.dll package
+          Copy-Item x64/Release/foo_remote_music.dll package/x64
+          Compress-Archive package/* foo_remote_music.zip
+          Move-Item foo_remote_music.zip foo_remote_music.fb2k-component
+      - uses: actions/upload-artifact@v7
+        with:
+          name: foo_remote_music
+          path: foobar/build/foo_remote_music.fb2k-component
+          if-no-files-found: error

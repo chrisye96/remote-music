@@ -4,3 +4,6 @@ vendor/
 LOCAL.md
 # Planning docs stay local, the repository is public
 docs/
+# foobar2000 component
+foobar/sdk/
+foobar/build/
