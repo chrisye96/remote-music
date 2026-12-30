@@ -30,17 +30,31 @@ size_t index_of(Kind kind) { return static_cast<size_t>(kind); }
 
 // ---------- Texts ----------
 
+// foobar2000 has no language setting, only translated builds, so look at how it names a command
+// of its own. Windows itself may well be in another language.
+bool is_foobar_chinese()
+{
+    for (const auto& commands : mainmenu_commands::enumerate())
+        for (uint32_t i = 0; i < commands->get_command_count(); ++i)
+            if (commands->get_command(i) == standard_commands::guid_main_stop) {
+                pfc::string8 name;
+                commands->get_name(i, name);
+                return pfc::string_find_first(name, "停") != SIZE_MAX;
+            }
+    return false;
+}
+
 struct Text {
     const char* en;
     const char* zh;
     const char* get() const
     {
-        static const bool chinese = PRIMARYLANGID(GetUserDefaultUILanguage()) == LANG_CHINESE;
+        static const bool chinese = is_foobar_chinese();
         return chinese ? zh : en;
     }
 };
 
-// A playlist is recognised by either name, whatever the language of Windows. The phone page
+// A playlist is recognised by either name, whatever the language. The phone page
 // looks for the same names.
 constexpr Text playlist_names[kind_count] = {{"♥ Songs", "♥ 歌曲"}, {"♥ Albums", "♥ 专辑"}};
 constexpr Text playing_names[kind_count]
